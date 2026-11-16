@@ -48,12 +48,56 @@ function mountGlobe() {
   });
 }
 
+function revealNav() {
+  document.querySelector(".paths")?.classList.add("is-ready");
+}
+
+function revealBrand() {
+  document.querySelector(".banner-brand")?.classList.add("is-ready");
+  window.setTimeout(revealNav, 900);
+}
+
+function waitForGlobeFrame() {
+  return new Promise((resolve) => {
+    const started = performance.now();
+    const tick = () => {
+      const canvas = el.querySelector("canvas");
+      const drawn = canvas && canvas.width > 0 && canvas.height > 0;
+      if (drawn) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setTimeout(resolve, 180));
+        });
+        return;
+      }
+      if (performance.now() - started > 3500) {
+        resolve();
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  });
+}
+
 async function start() {
-  if (!el || el.dataset.bound === "true") return;
+  if (!el) {
+    revealNav();
+    return;
+  }
+  if (el.dataset.bound === "true") {
+    revealBrand();
+    return;
+  }
   el.dataset.bound = "true";
-  await loadScript("/vendor/three.r134.min.js");
-  await loadScript("/vendor/vanta.globe.min.js");
-  mountGlobe();
+  try {
+    await loadScript("/vendor/three.r134.min.js");
+    await loadScript("/vendor/vanta.globe.min.js");
+    mountGlobe();
+    await waitForGlobeFrame();
+  } catch {
+    // The name still needs to appear if the globe cannot start.
+  }
+  revealBrand();
 
   window.addEventListener("resize", () => {
     if (globeSize() === window.__globeSize) return;

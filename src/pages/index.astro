@@ -1,0 +1,223 @@
+---
+import Layout from "../layouts/Layout.astro";
+import portrait from "../../data/img/Surya Narayanan J.png";
+import linkedinIcon from "../../data/img/linkedin.png";
+import githubIcon from "../../data/img/github.png";
+import emailIcon from "../../data/img/email.png";
+import projectPic1 from "../../data/img/project_pic_1.png";
+import projectPic2 from "../../data/img/project_pic_2.png";
+
+const projectImages = [projectPic1.src, projectPic2.src];
+
+const contactRows = [
+  {
+    href: "https://www.linkedin.com/in/suryanarayananj",
+    title: "LinkedIn",
+    detail: "Connect with me professionally",
+    external: true,
+    icon: linkedinIcon.src,
+  },
+  {
+    href: "https://github.com/suryanarayananj",
+    title: "GitHub",
+    detail: "Check out my code repositories",
+    external: true,
+    icon: githubIcon.src,
+  },
+  {
+    href: "mailto:suryanarayanan.professional@gmail.com",
+    title: "Email",
+    detail: "suryanarayanan.professional@gmail.com",
+    external: false,
+    icon: emailIcon.src,
+  },
+];
+---
+
+<Layout>
+  <main>
+    <section id="home" class="banner site-section">
+      <div id="vanta" aria-hidden="true"></div>
+      <div class="banner-inner">
+        <div class="banner-brand">
+          <h1>
+            <span class="hello">Hello I'm</span>
+            <span class="brand-name">
+              <span>Surya</span>
+              <span>Narayanan J</span>
+            </span>
+          </h1>
+          <p class="role-combo">
+            <span class="role-pill">Software Engineer</span>
+            <span class="role-combo-sep" aria-hidden="true">|</span>
+            <span class="side-title-box">Full-Stack Developer | AI-First Engineering</span>
+          </p>
+          <p class="brand-experience">3+ Years of Software Engineering Experience</p>
+          <p class="brand-focus">
+            Full-stack developer building web applications, backend integrations, and automated workflows. Currently expanding into AI-powered application development.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="stage sheet site-section">
+      <div class="about-grid">
+        <div class="about-blurb">
+          <p>
+            I'm a Software Engineer and Full-Stack Developer with 3+ years of experience in software development.
+          </p>
+          <p>
+            During my professional journey, I've worked on web applications, CRM customizations, frontend and backend development, API integrations, and workflow automation. I've developed and maintained applications using PHP, JavaScript, and C#, and worked with Oracle Service Cloud and Microsoft Azure WebJobs.
+          </p>
+          <p>
+            My technical skills include PHP, JavaScript, C#, Node.js, Express.js, MongoDB, MySQL, REST APIs, Data Structures and Algorithms, system design, and AI application development.
+          </p>
+          <p>
+            I enjoy solving technical problems, learning how things work, and building software that is useful and reliable.
+          </p>
+        </div>
+        <div class="portrait-frame">
+          <img class="portrait" src={portrait.src} alt="Surya Narayanan Jayaraman" draggable="false" />
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <time class="timeline-year" datetime="2026">2026</time>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Professional Development</h3>
+              <p>
+                Completed the AI-First Software Engineering program from <strong>Airtribe</strong>, covering backend development, Data Structures and Algorithms, system design, databases, and AI application development, including LLMs, RAG, vector databases, and AI agents.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time class="timeline-year" datetime="2022/2026">2022–2026</time>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Software Engineering</h3>
+              <p>
+                Worked as a Software Engineer at <strong>BU Soft Tech</strong>, developing and supporting applications using Oracle Service Cloud, PHP, C#, JavaScript, and backend integrations for Maximus UK.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time class="timeline-year" datetime="2022">2022</time>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Career Transition</h3>
+              <p>
+                Started my journey towards web development by learning Angular, PHP, and MySQL, building the foundation for a career in software engineering.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time class="timeline-year" datetime="2020/2022">2020–2022</time>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Early Career</h3>
+              <p>
+                Worked in customer communication roles across financial services and recruitment, gaining experience in customer interactions, candidate communication, and coordination.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time class="timeline-year" datetime="2019">2019</time>
+            <div class="timeline-card">
+              <h3 class="timeline-title">Graduation</h3>
+              <p>Completed my B.E. in Mechanical Engineering with a CGPA of <strong>7.76/10</strong>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="projects" class="stage sheet site-section">
+      <article class="project-panel">
+        <div class="project-gallery">
+          {
+            projectImages.map((src) => (
+              <button type="button" class="project-shot" data-lightbox-src={src} aria-label="View project image">
+                <img src={src} alt="" width="960" height="720" draggable="false" />
+              </button>
+            ))
+          }
+        </div>
+        <div class="project-copy">
+          <h2>AI-Powered LLM API gateway - Capstone Project</h2>
+          <p>
+            Prism is an AI-powered LLM API gateway that centralizes authentication, budgets, rate
+            limits, model aliasing, semantic caching, and multi-provider failover behind a single
+            chat-completions endpoint. It exposes an OpenAI-compatible API, with AI-assisted auto
+            routing across fast and smart tiers, request metering and observability, guardrails,
+            token-usage warnings, and multi-model answer verification on a Node.js/Fastify and SQLite
+            backend.
+          </p>
+          <p>
+            The Admin app provides an operations console for usage, spend, request logs, cache
+            activity, provider health, plans, teams, users, and virtual keys.
+          </p>
+          <p>
+            The Chat app offers a browser-based assistant experience with sign-in, conversation
+            history, model selection, streaming replies, and verification against another allowed
+            model.
+          </p>
+          <p class="project-links">
+            Try it yourself —
+            <a href="https://prism-gateway-wlzq.onrender.com/health" target="_blank" rel="noreferrer">Health</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://prism-admin-theta.vercel.app" target="_blank" rel="noreferrer">Admin</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://prism-chat-theta.vercel.app" target="_blank" rel="noreferrer">Chat</a>
+          </p>
+          <p>
+            <a href="https://github.com/suryanarayananj/Airtribe-Capstone-Prism-LLM-Gateway" target="_blank" rel="noreferrer">
+              Check Github repository
+            </a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <button type="button" class="lightbox-close" aria-label="Close image">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <img class="lightbox-image" alt="" draggable="false" />
+    </div>
+
+    <section id="contact" class="stage contact-page site-section">
+      <ul class="contact-rows">
+        {
+          contactRows.map((row) => (
+            <li>
+              <a href={row.href} target={row.external ? "_blank" : undefined} rel={row.external ? "noreferrer" : undefined}>
+                <span class="contact-main">
+                  {row.icon ? (
+                    <img
+                      class:list={["contact-logo", row.title === "Email" && "contact-logo-email"]}
+                      src={row.icon}
+                      alt=""
+                      width="64"
+                      height="64"
+                      draggable="false"
+                    />
+                  ) : null}
+                  <span class="contact-copy">
+                    <strong>{row.title}</strong>
+                    <small>{row.detail}</small>
+                  </span>
+                </span>
+                <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="contact-note">
+        Feel free to reach out for my resume, project details, or just to say hello.<br />
+        Always happy to connect! 😊
+      </p>
+    </section>
+  </main>
+</Layout>

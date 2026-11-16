@@ -1,0 +1,17 @@
+---
+const links = [
+  { href: "/#about", name: "About", id: "about" },
+  { href: "/#projects", name: "Projects", id: "projects" },
+  { href: "/#contact", name: "Contact", id: "contact" },
+];
+---
+
+<nav class="paths" aria-label="Primary">
+  {
+    links.map((link) => (
+      <a href={link.href} data-section={link.id}>
+        {link.name}
+      </a>
+    ))
+  }
+</nav>

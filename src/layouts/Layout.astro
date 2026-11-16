@@ -1,0 +1,54 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Paths from "../components/Paths.astro";
+import record from "../../data/img/music_logo.png";
+import favicon from "../../data/img/S.svg?url";
+import "../styles/global.css";
+---
+
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Surya Narayanan Jayaraman</title>
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+    <header class="bar">
+      <a class="home-name" href="/#home" data-section="home" hidden><span class="home-name-text">Surya Narayanan J</span></a>
+      <Paths />
+    </header>
+    <div class="music-controls">
+      <div class="record-wrap" transition:persist="record-wrap">
+        <div id="volume-ring" class="volume-ring" hidden role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Volume 100 percent. Drag around the record to change">
+          <svg class="volume-visual" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="volume-track" cx="50" cy="50" r="38" pathLength="360"></circle>
+            <circle class="volume-arc" cx="50" cy="50" r="38" pathLength="360"></circle>
+          </svg>
+          <svg class="volume-hit" viewBox="0 0 100 100" aria-hidden="true">
+            <path fill-rule="evenodd" d="M50 0a50 50 0 1 0 .01 0zM50 18a32 32 0 1 1-.01 0z"></path>
+          </svg>
+        </div>
+        <button type="button" id="music-toggle" aria-pressed="false" aria-label="Music is off. Press to play">
+          <span class="record-container">
+            <img src={record.src} alt="" width="2048" height="2048" class="spinning-record" draggable="false" />
+            <span class="static-glare"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <script src="../scripts/sections.js"></script>
+    <script src="../scripts/timeline.js"></script>
+    <script src="../scripts/music.js"></script>
+    <script src="../scripts/vanta.js"></script>
+    <script src="../scripts/lightbox.js"></script>
+  </body>
+</html>

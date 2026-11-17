@@ -29,6 +29,7 @@ const contactRows = [
     title: "Email",
     detail: "suryanarayanan.professional@gmail.com",
     external: false,
+    copy: "suryanarayanan.professional@gmail.com",
     icon: emailIcon.src,
   },
 ];
@@ -189,27 +190,55 @@ const contactRows = [
         {
           contactRows.map((row) => (
             <li>
-              <a href={row.href} target={row.external ? "_blank" : undefined} rel={row.external ? "noreferrer" : undefined}>
-                <span class="contact-main">
-                  {row.icon ? (
-                    <img
-                      class:list={["contact-logo", row.title === "Email" && "contact-logo-email"]}
-                      src={row.icon}
-                      alt=""
-                      width="64"
-                      height="64"
-                      draggable="false"
-                    />
-                  ) : null}
-                  <span class="contact-copy">
-                    <strong>{row.title}</strong>
-                    <small>{row.detail}</small>
+              {row.copy ? (
+                <div class="contact-row">
+                  <div class="contact-main email-main">
+                    <a class="email-logo" href={row.href} tabindex="-1" aria-hidden="true">
+                      <img
+                        class="contact-logo contact-logo-email"
+                        src={row.icon}
+                        alt=""
+                        width="64"
+                        height="64"
+                        draggable="false"
+                      />
+                    </a>
+                    <a class="email-title" href={row.href}><strong>{row.title}</strong></a>
+                    <span class="contact-address">
+                      <a href={row.href}>{row.detail}</a>
+                      <button type="button" class="email-copy" data-copy-email={row.copy} aria-label="Copy email address">
+                        <svg class="email-copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="9" y="9" width="11" height="11" rx="2" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        <svg class="email-copy-check" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </button>
+                    </span>
+                  </div>
+                  <a class="contact-go" href={row.href} aria-label={`Email ${row.detail}`}>
+                    <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </div>
+              ) : (
+                <a href={row.href} target={row.external ? "_blank" : undefined} rel={row.external ? "noreferrer" : undefined}>
+                  <span class="contact-main">
+                    {row.icon ? (
+                      <img class="contact-logo" src={row.icon} alt="" width="64" height="64" draggable="false" />
+                    ) : null}
+                    <span class="contact-copy">
+                      <strong>{row.title}</strong>
+                      <small>{row.detail}</small>
+                    </span>
                   </span>
-                </span>
-                <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </a>
+                  <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              )}
             </li>
           ))
         }

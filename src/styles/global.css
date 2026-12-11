@@ -849,6 +849,10 @@ body {
   box-shadow: 0 0.35rem 0 var(--gold);
 }
 
+.project-panel + .project-panel {
+  margin-top: 2.75rem;
+}
+
 .project-gallery {
   display: grid;
   grid-template-rows: 1fr 1fr;

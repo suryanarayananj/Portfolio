@@ -141,7 +141,7 @@ const contactRows = [
           }
         </div>
         <div class="project-copy">
-          <h2>AI-Powered LLM API gateway - Capstone Project</h2>
+          <h2>AI-Powered LLM API gateway</h2>
           <p>
             Prism is an AI-powered LLM API gateway that centralizes authentication, budgets, rate
             limits, model aliasing, semantic caching, and multi-provider failover behind a single
@@ -169,6 +169,50 @@ const contactRows = [
           </p>
           <p>
             <a href="https://github.com/suryanarayananj/prism-llm-gateway" target="_blank" rel="noreferrer">
+              Check GitHub repository
+            </a>
+          </p>
+        </div>
+      </article>
+
+      <article class="project-panel">
+        <div class="project-gallery">
+          {
+            projectImages.map((src) => (
+              <button type="button" class="project-shot" data-lightbox-src={src} aria-label="View project image">
+                <img src={src} alt="" width="960" height="720" draggable="false" />
+              </button>
+            ))
+          }
+        </div>
+        <div class="project-copy">
+          <h2>MCP-Native Agent Memory Engine</h2>
+          <p>
+            Axiom is a self-hosted persistent memory engine for AI agents. It extracts durable
+            facts, preferences, and entities from conversations, resolves duplicates and
+            contradictions, and retrieves them with hybrid search. It exposes the same memory layer
+            through a REST API and a native Model Context Protocol (MCP) server. Writes are
+            asynchronous: ingest returns immediately while a background worker extracts atomic facts,
+            embeds them locally, and
+            decides whether to add, update, or skip each one. Reads use Reciprocal Rank Fusion over
+            pgvector semantic search and PostgreSQL full-text search. The backend is a single
+            Node.js process (Fastify, the MCP endpoint, and a BullMQ worker) with PostgreSQL,
+            Redis, and local MiniLM embeddings.
+          </p>
+          <p>
+            You can chat with a memory-backed assistant, watch jobs move from queued to completed,
+            and inspect stored memories and conflict updates.
+          </p>
+          <p class="project-links">
+            Try it yourself —
+            <a href="https://axiom-memory-engine.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://axiom-memory-engine.onrender.com/api/health" target="_blank" rel="noreferrer">Health</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://axiom-memory-engine.onrender.com/mcp" target="_blank" rel="noreferrer">MCP</a>
+          </p>
+          <p>
+            <a href="https://github.com/suryanarayananj/axiom-memory-engine" target="_blank" rel="noreferrer">
               Check GitHub repository
             </a>
           </p>
